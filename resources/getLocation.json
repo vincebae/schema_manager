@@ -1,0 +1,35 @@
+{
+  "name": "getLocation",
+  "description": "Resolves a location name or address into geographic coordinates and structured address details.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "The location to look up (e.g., address, city name, or landmark)."
+      },
+      "latitude": {
+        "type": "number",
+        "description": "Latitude for reverse geocoding lookup.",
+        "minimum": -90,
+        "maximum": 90
+      },
+      "longitude": {
+        "type": "number",
+        "description": "Longitude for reverse geocoding lookup.",
+        "minimum": -180,
+        "maximum": 180
+      },
+      "language": {
+        "type": "string",
+        "description": "Language code for the response (e.g., \"en\", \"fr\", \"ja\").",
+        "default": "en"
+      }
+    },
+    "oneOf": [
+      { "required": ["query"] },
+      { "required": ["latitude", "longitude"] }
+    ],
+    "additionalProperties": false
+  }
+}
