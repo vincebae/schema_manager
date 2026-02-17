@@ -1,8 +1,8 @@
 class SchemaMap:
     """A mapping from function/tool names to their JSON schemas."""
 
-    def __init__(self) -> None:
-        self._schemas: dict[str, dict] = {}
+    def __init__(self, schemas: dict[str, dict] | None = None) -> None:
+        self._schemas: dict[str, dict] = dict(schemas) if schemas else {}
 
     def add(self, name: str, schema: dict) -> None:
         """Add a schema with the given function name."""

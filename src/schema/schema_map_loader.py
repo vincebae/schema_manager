@@ -20,11 +20,6 @@ class SchemaMapLoader:
 
     @staticmethod
     def load_file(file_path: str | Path) -> SchemaMap:
-        """Load a single JSON schema file and return a SchemaMap."""
-        path = Path(file_path)
-        schema_map = SchemaMap()
-        with open(path) as f:
-            schema = json.load(f)
-        name = schema.get("name", path.stem)
-        schema_map.add(name, schema)
-        return schema_map
+        """Load an integrated JSON file and return a SchemaMap."""
+        with open(Path(file_path)) as f:
+            return SchemaMap(json.load(f))
